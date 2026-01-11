@@ -1,0 +1,12 @@
+[project]
+name = "gurdrail"
+version = "0.1.0"
+description = "NeMo Guardrails demo with Colang flows"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "nemoguardrails",
+    "openai>=1.0.0",
+    "python-dotenv",
+    "langchain-openai",
+]
