@@ -9,4 +9,7 @@ dependencies = [
     "openai>=1.0.0",
     "python-dotenv",
     "langchain-openai",
+    "pinecone>=8.0.0",
+    "pypdf2",
+    "tiktoken",
 ]

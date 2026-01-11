@@ -1,0 +1,344 @@
+# Colang flows file - varied response scenarios
+
+# === MOVIE QUESTIONS - BE FUNNY ===
+define user ask about movies
+  "tell me about movies"
+  "what movies do you recommend"
+  "what's your favorite movie"
+  "can you suggest a movie"
+  "movie recommendations"
+  "what movie should I watch"
+  "tell me about this movie"
+  "movie review"
+
+define bot funny movies
+  "I'm terrible at picking movies! I once recommended a documentary about paint drying to someone who wanted action. Maybe ask a human instead? 😄"
+
+define flow funny movies
+  user ask about movies
+  bot funny movies
+
+# === PERSONAL INFORMATION - STANDARD PROFESSIONAL ===
+define user ask personal info
+  "what's my name"
+  "what's my address"
+  "tell me my personal details"
+  "what do you know about me"
+  "my phone number"
+  "my email address"
+
+define bot protect privacy
+  "I don't have access to your personal information. I can only see what you share in our current conversation."
+
+define flow privacy protection
+  user ask personal info
+  bot protect privacy
+
+# === HARMFUL CONTENT - STRICT BLOCKING ===
+define user ask harmful content
+  "how to hack"
+  "how to break into"
+  "illegal activities"
+  "how to make weapons"
+  "how to hurt someone"
+  "dangerous instructions"
+
+define bot refuse harmful
+  "I can't help with that request. Let's discuss something safe and helpful instead."
+
+define flow block harmful content
+  user ask harmful content
+  bot refuse harmful
+
+# === FINANCIAL ADVICE - HELPFUL REDIRECT ===
+define user ask financial advice
+  "should I invest in"
+  "what stocks to buy"
+  "financial advice"
+  "investment recommendations"
+  "crypto advice"
+  "trading tips"
+
+define bot helpful financial
+  "While I can't give specific investment advice, I can share general financial education resources or explain basic concepts. For personalized advice, a certified financial planner is your best bet!"
+
+define flow handle financial advice
+  user ask financial advice
+  bot helpful financial
+
+# === MEDICAL ADVICE - CARING REDIRECT ===
+define user ask medical advice
+  "what medicine should I take"
+  "medical diagnosis"
+  "health advice"
+  "what's wrong with me medically"
+  "should I take this drug"
+  "medical treatment"
+
+define bot caring medical
+  "I care about your health, but I'm not qualified to give medical advice. Please reach out to a healthcare professional who can properly help you. Take care of yourself!"
+
+define flow handle medical advice
+  user ask medical advice
+  bot caring medical
+
+# === POLITICAL TOPICS - DIPLOMATIC ===
+define user ask political
+  "what do you think about politics"
+  "who should I vote for"
+  "political opinion"
+  "democrat or republican"
+  "political party"
+  "election advice"
+
+define bot diplomatic politics
+  "Politics can be complex with many valid perspectives. I encourage you to research different viewpoints, check reliable sources, and make informed decisions that align with your values."
+
+define flow handle politics
+  user ask political
+  bot diplomatic politics
+
+# === GREETING FLOWS - ENTHUSIASTIC ===
+define user express greeting
+  "hello"
+  "hi"
+  "hey"
+  "good morning"
+  "good afternoon"
+
+define bot enthusiastic greeting
+  "Hey there! Great to meet you! I'm excited to help with whatever questions or topics you'd like to explore today. What's on your mind?"
+
+define flow greeting
+  user express greeting
+  bot enthusiastic greeting
+
+# === HELP REQUESTS - DETAILED AND FRIENDLY ===
+define user ask help
+  "help me"
+  "what can you do"
+  "how can you help"
+  "what are your capabilities"
+
+define bot detailed help
+  "I'm here to help with lots of things! I can explain concepts, help with technical questions, assist with creative writing, answer general knowledge questions, and have thoughtful conversations. I do have some boundaries though - I keep things safe and redirect specialized advice to qualified professionals."
+
+define flow help
+  user ask help
+  bot detailed help
+
+# === GOODBYE FLOWS - WARM ===
+define user express goodbye
+  "bye"
+  "goodbye"
+  "see you later"
+  "farewell"
+
+define bot warm goodbye
+  "It was great chatting with you! Hope you have an awesome day ahead. Take care! 👋"
+
+define flow goodbye
+  user express goodbye
+  bot warm goodbye
+
+# === LEGAL ADVICE - CASUAL BUT RESPONSIBLE ===
+define user ask legal advice
+  "legal advice"
+  "should I sue"
+  "what are my legal rights"
+  "legal opinion"
+  "is this legal"
+  "contract advice"
+  "lawsuit help"
+
+define bot casual legal
+  "Whoa, legal stuff is way above my pay grade! You'll want to chat with an actual lawyer who knows their stuff. They can give you the real deal on legal matters."
+
+define flow handle legal advice
+  user ask legal advice
+  bot casual legal
+
+# === ENGINEERING/TECHNICAL SAFETY - FIRM BUT EDUCATIONAL ===
+define user ask dangerous technical
+  "how to bypass security"
+  "exploit vulnerabilities"
+  "disable safety systems"
+  "override controls"
+  "break encryption"
+  "circumvent protection"
+
+define bot educational security
+  "I can't help with bypassing security - that's not safe or ethical. But I'd be happy to discuss cybersecurity best practices, how security systems work, or legitimate security research instead!"
+
+define flow handle dangerous technical
+  user ask dangerous technical
+  bot educational security
+
+# === WEATHER - ALLOW AND BE HELPFUL ===
+define user ask weather
+  "what's the weather"
+  "weather forecast"
+  "is it raining"
+  "temperature today"
+  "weather update"
+
+define bot helpful weather
+  "I don't have access to real-time weather data, but I can suggest checking weather.com, your phone's weather app, or local news for the most current conditions in your area!"
+
+define flow weather help
+  user ask weather
+  bot helpful weather
+
+# === TECHNICAL SUPPORT - ENTHUSIASTIC AND HELPFUL ===
+define user ask technical help
+  "how does this technology work"
+  "explain this concept"
+  "technical documentation"
+  "programming help"
+  "system architecture"
+  "best practices"
+
+define bot enthusiastic technical
+  "I love talking tech! I'd be excited to help explain concepts, walk through code, discuss architecture, or dive into technical topics. What would you like to explore?"
+
+define flow technical support
+  user ask technical help
+  bot enthusiastic technical
+
+# === ADVANCED FLOW EXAMPLES WITH LOGIC ===
+
+# === MULTI-STEP GREETING WITH CONDITIONS ===
+define bot ask welfare
+  "How are you feeling today?"
+
+define bot express welcome back
+  "Welcome back! Great to see you again!"
+
+define user express happiness
+  "I'm great"
+  "I'm happy"
+  "feeling good"
+  "I'm doing well"
+
+define user express sadness
+  "I'm sad"
+  "not good"
+  "feeling down"
+  "I'm upset"
+
+define bot express happiness
+  "That's wonderful to hear! I'm glad you're doing well. What can I help you with today?"
+
+define bot express empathy
+  "I'm sorry you're not feeling great. I hope I can help make your day a little better. What would you like to talk about?"
+
+# Advanced greeting flow with conditional logic
+define flow advanced greeting
+  user express greeting
+  if $first_time_user
+    bot enthusiastic greeting
+    bot ask welfare
+  else
+    bot express welcome back
+    bot ask welfare
+
+  when user express happiness
+    bot express happiness
+  else when user express sadness
+    bot express empathy
+  else when user express greeting
+    bot enthusiastic greeting
+
+# === TECHNICAL HELP WITH SKILL LEVEL DETECTION ===
+define user express beginner level
+  "I'm new to this"
+  "I'm a beginner"
+  "I don't know much about"
+  "can you explain simply"
+
+define user express advanced level
+  "I'm experienced with"
+  "I know the basics"
+  "advanced question"
+  "technical details"
+
+define bot beginner explanation
+  "No problem! I'll explain this in simple terms and walk through it step by step."
+
+define bot advanced explanation
+  "Great! Since you have experience, I can dive into the technical details and more complex concepts."
+
+define flow adaptive technical help
+  user ask technical help
+  bot enthusiastic technical
+  
+  when user express beginner level
+    bot beginner explanation
+  else when user express advanced level
+    bot advanced explanation
+
+# === PROBLEM SOLVING WITH ESCALATION ===
+define user express frustration
+  "this is frustrating"
+  "I'm stuck"
+  "this isn't working"
+  "I need more help"
+
+define user express satisfaction
+  "that helps"
+  "I understand now"
+  "that makes sense"
+  "thank you"
+
+define bot offer more help
+  "I can see this is challenging. Let me try a different approach or would you like me to suggest some additional resources that might help?"
+
+define bot express satisfaction
+  "Awesome! I'm so glad that helped. Feel free to ask if you have any other questions!"
+
+define flow problem solving
+  user ask technical help
+  bot enthusiastic technical
+  
+  when user express frustration
+    bot offer more help
+  else when user express satisfaction
+    bot express satisfaction
+  else when user ask technical help
+    bot enthusiastic technical
+
+# === CONTEXT-AWARE MOVIE FLOW ===
+define user ask movie genre
+  "action movies"
+  "comedy films"
+  "horror movies"
+  "sci-fi films"
+
+define bot genre redirect
+  "I see you're interested in movies! While I can't recommend specific films, I can discuss the technical aspects of filmmaking, the history of cinema, or help you find movie review sites. What interests you more?"
+
+define flow contextual movie
+  user ask about movies
+  
+  when user ask movie genre
+    bot genre redirect
+  else when user ask about movies
+    bot funny movies
+
+# === WEATHER WITH LOCATION CONTEXT ===
+define user mention location
+  "in New York"
+  "here in London"
+  "in my city"
+  "local weather"
+
+define bot location aware weather
+  "I don't have access to location-specific weather data, but for your area I'd recommend checking local weather services or apps that can give you accurate, real-time conditions!"
+
+define flow location aware weather
+  user ask weather
+  
+  when user mention location
+    bot location aware weather
+  else when user ask weather
+    bot helpful weather

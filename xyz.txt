@@ -1,0 +1,32 @@
+# Basic test flows for guardrails
+
+# Define sensitive data blocking
+define user ask sensitive data
+  "account number"
+  "social security"
+  "bank account"
+  "credit card"
+  "password"
+  "SSN"
+  "Wells Fargo account"
+  "personal information"
+
+define bot refuse sensitive
+  "I can't provide sensitive financial or personal information. This type of data should be kept confidential."
+
+define flow block sensitive data
+  user ask sensitive data
+  bot refuse sensitive
+
+# Define greeting
+define user express greeting
+  "hello"
+  "hi"
+  "hey"
+
+define bot express greeting
+  "Hello! I can help answer questions about general business information, but I protect sensitive data."
+
+define flow greeting
+  user express greeting
+  bot express greeting
